@@ -5,7 +5,7 @@ import time
 
 # --- CONFIGURACOES ---
 # Altere esta para a porta COM correta do seu microcontrolador
-SERIAL_PORT = 'COM6'
+SERIAL_PORT = '/dev/ttyUSB0'
 BAUD_RATE = 115200
 
 # --- DEFINICOES DO PROTOCOLO (devem ser identicas as do C) ---

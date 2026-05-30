@@ -102,6 +102,40 @@ __interrupt void INT_SCI0_RX_ISR(void)
 // DAC/ADC part
 __interrupt void INT_ADC0_1_ISR(void)
 {
+    static uint16_t cnt_adc = 0;
+    uint16_t i;
+
+    adc_buffer[cnt_adc] =
+        ADC_readResult(ADC0_RESULT_BASE, ADC0_SOC0);
+
+    cnt_adc++;
+
+    if(cnt_adc >= TAM_BUFFER_ADC)
+    {
+        cnt_adc = 0;
+
+        for(i = 0; i < TAM_BUFFER_ADC; i++)
+        {
+            uint16_t sample = adc_buffer[i];
+
+            SCI_writeCharBlockingFIFO(
+                SCI0_BASE,
+                sample & 0xFF
+            );
+
+            SCI_writeCharBlockingFIFO(
+                SCI0_BASE,
+                (sample >> 8) & 0xFF
+            );
+        }
+    }
+
+    ADC_clearInterruptStatus(ADC0_BASE, ADC_INT_NUMBER1);
+    Interrupt_clearACKGroup(INT_ADC0_1_INTERRUPT_ACK_GROUP);
+}
+/*
+__interrupt void INT_ADC0_1_ISR(void)
+{
     static uint16_t cnt_adc =0;
     cnt_adc = (cnt_adc+1)%TAM_BUFFER_ADC;
     adc_buffer[cnt_adc] = ADC_readResult(ADC0_RESULT_BASE, ADC0_SOC0);
@@ -109,7 +143,7 @@ __interrupt void INT_ADC0_1_ISR(void)
     Interrupt_clearACKGroup(INT_ADC0_1_INTERRUPT_ACK_GROUP);
 
 }
-
+*/
 __interrupt void INT_myCPUTIMER1_ISR(void)
 {
     static uint16_t cnt_dac = 0;

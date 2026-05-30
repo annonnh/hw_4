@@ -7,7 +7,7 @@ import re
 # CONFIGURATION
 # =====================================================
 
-SERIAL_PORT = "/dev/ttyUSB1"
+SERIAL_PORT = "/dev/ttyUSB2"
 BAUD_RATE = 115200
 
 # Path to the C file containing dac_buffer[]
